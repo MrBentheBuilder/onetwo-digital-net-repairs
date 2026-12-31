@@ -1,0 +1,3 @@
+'Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.twoInverse' depends on axioms: [propext, Quot.sound]
+'Transfer.twoPrefix' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,77 @@
+RUN fetch.py
+ot 6f865af6a63983188e1ef8a03adaaa54fc9826ef98f9d4ccda649b1683566e51
+init 3a0ce0f9eca917df771f457613825e5ae9019f70a496f3d3c43131735b062483
+RUN stress.py
+700 parity systems and 400 paths verified by exhaustive enumeration
+RUN audit.py
+16 verified maximum 282 minimum 683
+17 verified maximum 280 minimum 859
+18 verified maximum 277 minimum 941
+19 verified maximum 276 minimum 1025
+20 verified maximum 273 minimum 1099
+21 verified maximum 272 minimum 1153
+22 verified maximum 270 minimum 1185
+23 verified maximum 269 minimum 1204
+24 verified maximum 268 minimum 1205
+25 verified maximum 266 minimum 1196
+26 verified maximum 266 minimum 1197
+27 verified maximum 266 minimum 1200
+28 verified maximum 266 minimum 1200
+29 verified maximum 266 minimum 1200
+30 verified maximum 266 minimum 1200
+31 verified maximum 266 minimum 1200
+32 verified maximum 266 minimum 1200
+33 verified maximum 266 minimum 1200
+34 verified maximum 266 minimum 1200
+35 verified maximum 266 minimum 1200
+36 verified maximum 266 minimum 1200
+37 verified maximum 266 minimum 1200
+38 verified maximum 266 minimum 1202
+common verified maximum 266 minimum 1202
+All independent checks passed including the common right action.
+RUN ref-depth/pair_depth.py
+Matched all 35984 packed words.
+All 497461 reduced rank conditions passed twice. Maximum representative depth 79
+Matched all 346 masks, 1202 flips and 266 successful windows.
+RUN ref-cost/test_tiny.py
+PASS 100 random three-pair checks, 4096 assignments per check
+RUN ref-cost/verify_cost.py --compare
+H 16 windows 282 edits 683 assignments 17153303
+H 17 windows 280 edits 859 assignments 29374464
+H 18 windows 277 edits 941 assignments 39520064
+H 19 windows 276 edits 1025 assignments 44837952
+H 20 windows 273 edits 1099 assignments 39068736
+H 21 windows 272 edits 1153 assignments 28213312
+H 22 windows 270 edits 1185 assignments 19759168
+H 23 windows 269 edits 1204 assignments 14991424
+H 24 windows 268 edits 1205 assignments 12951616
+H 25 windows 266 edits 1196 assignments 11739200
+H 26 windows 266 edits 1197 assignments 11247680
+H 27 windows 266 edits 1200 assignments 11051072
+H 28 windows 266 edits 1200 assignments 10985536
+H 29 windows 266 edits 1200 assignments 10985536
+H 30 windows 266 edits 1200 assignments 10985536
+H 31 windows 266 edits 1200 assignments 10985536
+H 32 windows 266 edits 1200 assignments 10985536
+H 33 windows 266 edits 1200 assignments 10985536
+H 34 windows 266 edits 1200 assignments 10985536
+H 35 windows 266 edits 1200 assignments 10985536
+H 36 windows 266 edits 1200 assignments 10854464
+H 37 windows 266 edits 1200 assignments 19726336
+full optimizer count 1456296406548480000 critical run [140, 141, 6, 1, 98304]
+H 38 windows 266 edits 1202 assignments 19693568
+full optimizer count 2912592813096960000 critical run [140, 141, 8, 2, 65536]
+RUN count.py
+1202 2912592813096960000 80
+RUN ref-multi/verify.py
+79 single-column obstructions, 61 vertex-disjoint
+pairs 61 pairs changed early, 170 early flips, 5134 late flips, 156975 full ranks
+flips 63 pairs changed early, 166 early flips, 5253 late flips, 156975 full ranks
+six 61 pairs changed early, 216 early flips, 5104 late flips, 156975 full ranks
+pairs-tight 61 pairs changed early, 170 early flips, 1637 late flips, 156975 full ranks
+flips-tight 63 pairs changed early, 166 early flips, 1621 late flips, 156975 full ranks
+RUN two.py
+79 (61, 170) (166, 63)
+RUN emit3.py
+RUN emitDepth.py
+PASS numerical review and Lean input binding

@@ -1,0 +1,4 @@
+'Repair.pair_permutation' depends on axioms: [propext, Quot.sound]
+'Repair.obstruction' depends on axioms: [propext, Quot.sound]
+'Repair.one_column' depends on axioms: [propext]
+'sealed33' depends on axioms: [propext, Quot.sound]

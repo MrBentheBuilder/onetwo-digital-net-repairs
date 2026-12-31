@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={MrBentheBuilder},pdftitle={Sharp one- and two-column repairs of the OneTwo digital net table}]{hyperref}
+\definecolor{ink}{HTML}{113550}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Sharp repairs of the OneTwo digital net table}\rhead{\small MrBentheBuilder \quad 30 December 2026}\cfoot{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\xor}{\mathbin{\oplus}}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Sharp one- and two-column repairs of the\\[3pt] OneTwo digital net table\par}
+\vspace{6pt}
+{\large MrBentheBuilder}\quad Independent Researcher
+\medskip
+
+\textbf{Abstract.} Among 345 overlapping four-dimensional windows of the published 692-dimensional OneTwo table, nine attain binary $t\le4$ at $2^{16}$ points. I determine how many windows can meet this target while preserving quality on every aligned pair. With only column 16 editable, the all-depth maximum is 266 and the minimum cost at that maximum is 1,202 bit flips. The window bound is already forced at pair depth 25. At depth 38 the entire set of minimum-cost solutions stabilizes. Every such solution preserves the original aligned-pair point multisets at all dyadic prefixes. With columns 15 and 16 editable, all 345 windows can meet the target. In the multiset-preserving class, at least 61 pairs must change in column 15, and the minimum number of bit changes in that column is 166. These last two minima require different witnesses.
+
+\section{The fixed-input problem}
+Use the OneTwo generators of Bonneel et al.~\cite{one} in their published order, with the source revision specified in Section~\ref{repro}. Extend the initialization by the original direction-number recurrence before applying any edits. The edited entries never feed back into the recurrence.
+
+All generators are binary unit upper triangular. Columns and dimensions are numbered from one. Index bits enter least significant first and output rows give fractional bits most significant first. For a projection $P$ of size $s$, $t(P,m)\le t_0$ means that for each weak composition of $m-t_0$ into $s$ parts the corresponding stack of leading generator rows restricted to the first $m$ columns has full row rank. The stack maps $m$ index bits onto $m-t_0$ box-label bits, giving $2^{t_0}$ preimages per label. The inequality is automatic for $m<t_0$.
+
+Define $P_i=(2i-1,2i)$ for $1\le i\le346$ and $W_i=P_i\cup P_{i+1}$ for $1\le i\le345$. The window target is $t(W_i,16)\le4$. Rudolph~\cite{rud} reports the nine successes and 336 failures at this depth. I reproduce the successful starting dimensions
+\[
+1,\ 7,\ 31,\ 49,\ 67,\ 195,\ 225,\ 243,\ 373.
+\]
+An edit must preserve unit upper triangularity. A single editable column 16 gives 15 free entries per generator. Define $M_H$ as the largest number of successful windows subject to $t(P_i,m)\le1$ for all $i$ and $m\le H$, and $B_H$ as the least number of changed entries attaining $M_H$. The horizon applies only to pairs. All window counts refer to the same depth 16.
+
+\newpage
+\section{Main results}
+\begin{thm}\label{single}
+With only column 16 editable, $(M_H,B_H)$ is given below. For every $H\ge38$, including infinity, the minimizing edit sets coincide. There are exactly
+$2{,}912{,}592{,}813{,}096{,}960{,}000$ such labeled sets. Each preserves the original multiset of points on every aligned pair at every power-of-two prefix.
+\end{thm}
+\begin{center}
+\begin{tabular}{rrr@{\hspace{30pt}}rrr}
+\toprule
+$H$&$M_H$&$B_H$&$H$&$M_H$&$B_H$\\
+\midrule
+16&282&683&23&269&1,204\\
+17&280&859&24&268&1,205\\
+18&277&941&25&266&1,196\\
+19&276&1,025&26&266&1,197\\
+20&273&1,099&27--37&266&1,200\\
+21&272&1,153&$38$ and above&266&1,202\\
+22&270&1,185&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower cost at 25 is compatible with the objective because two fewer windows are required. With one editable column the first $2^{15}$ complete points are unchanged.
+
+\begin{thm}\label{two}
+Allow edits to columns 15 and 16, requiring exact preservation of every aligned pair's multiset at each power-of-two prefix. All 345 windows can reach the target. At least 61 pairs must change in column 15. Among solutions changing 61 pairs there, 170 is the least number of bit flips in that column. If column-15 flips are minimized first, the minimum is 166, attained by changing 63 pairs and impossible with fewer pairs. In ordinary binary index order the longest unchanged initial run allowing all 345 successes is $2^{14}$ points.
+\end{thm}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Construction & Pairs touched in 15 & Flips in 15 & Flips in 16\\
+\midrule
+Minimum pairs first &61&170&1,637\\
+Minimum early flips first &63&166&1,621\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column gives the costs of the exhibited completions. No minimum total edit count is claimed for the two-column problem.
+
+\textbf{Proof plan.} Section 3 verifies the original all-depth pair condition by a finite reduction. Sections 4 and 5 establish the finite exclusions, minimum costs and stabilization in Theorem~\ref{single}. Sections 6 and 7 give the two-column construction and lower bounds. Section 8 specifies the division of labor between mathematical proof, executable checks and proof-assistant verification.
+
+\textbf{Scope.} The results are specific to the chosen windows. They imply no bound on integration error. The cost counts changes to the specified matrices. Coordinate order, indexing, alignment, allowed columns and the unmodified source all matter.
+
+\newpage
+\section{An independent finite test for the original pairs}
+The original OneTwo construction~\cite{one} provides the starting pair guarantee. I check it separately to specify the exact rank convention and the input-dependent premise of Theorem~\ref{single}.
+
+Identify an index with $f\in\F[x]$ whose coefficient of $x^j$ is input bit $j$, starting at zero. Let $C_p(f)$ denote the output vector for the generator with monic polynomial $p$ of degree $e$. Write $L$ for insertion of one leading zero in an output vector. The direction-number recurrence on a monomial, extended by linearity, says
+\[
+ C_p(pf)=L^e C_p(f).
+\]
+Indeed, if $p=x^e+\sum_{k<e}p_kx^k$, column $j+e$ in zero-based notation is $L^e C_p(x^j)+\sum_{k<e}p_k C_p(x^{j+k})$. Thus the first $e$ output bits depend only on $f\bmod p$ and determine this residue because the leading initialization block is invertible. By induction, the first $ea$ output bits vanish exactly when $p^a$ divides $f$.
+
+\begin{lem}\label{reduction}
+For a pair with $q=p^2+p+1$ of degree $2e$, it suffices to test $6e^2$ row splits to establish $t\le1$ at every depth.
+\end{lem}
+\begin{proof}
+Write $d_1=ea+r$, $d_2=2eb+s$, with $0\le r<e$, $0\le s<2e$ and $m=d_1+d_2+1$. In the zero fiber both $p^a$ and $q^b$ divide $f$. As $q\equiv1\bmod p$, these factors are coprime. Consequently
+\[
+ f=p^a q^b g,\qquad \deg g<r+s+1.
+\]
+The remaining requirements are that the first $r$ bits of $C_p(q^b g)$ and the first $s$ bits of $C_q(p^a g)$ vanish. Since $q\equiv1\bmod p$ and $p^3\equiv1\bmod q$, these conditions depend only on $r,s$ and $a\bmod3$. The reduced map has $r+s+1$ input bits and $r+s$ output bits. Full rank gives a one-dimensional zero fiber. Multiplication by the removed factors identifies this fiber with the original one, establishing full row rank there as well.
+\end{proof}
+
+For pair one the polynomials are $x$ and $x+1$. Its zero fiber consists of scalar multiples of $x^{d_1}(x+1)^{d_2}$. The remaining 345 pairs satisfy the polynomial identity with $e\le16$. The checks cover 497,461 cases including the first pair. One implementation tests both the residual maps and ordinary stacks with $d'_1=e(a\bmod3)+r$, $d'_2=s$, whose depth is at most $5e-1\le79$. A separate Lean computation tests the residual maps. The identity uses only the stated recurrence, coprimality and the initialization blocks.
+
+\newpage
+\section{Finite exclusions and optimization}
+The following reduction specializes the column method of Paulin et al.~\cite{ilp}, following MatBuilder~\cite{mat}. For a required stack of $k$ rows, delete column 16 to obtain $A$. Full row rank of $A$ requires no constraint. Rank below $k-1$ rules out repair. Otherwise the left kernel has one nonzero vector $r$, and the new column $b=b_0+\Delta$ must satisfy
+\[
+ r^{\mathsf T}\Delta=1+r^{\mathsf T} b_0.
+\]
+This eliminates the sole nonzero row relation. At depth $m>16$ the fixed columns to the right of column 16 belong to $A$ as well. Each window uses all 455 weak compositions of 12 into four parts. Each pair uses $m$ compositions of $m-1$ at depth $m$.
+
+An XOR of equations giving zero on the left and one on the right excludes a window. For instance, at start 11 the compositions $(1,0,8,3)$, $(4,0,5,3)$ and $(4,0,8,0)$ give such a contradiction. At horizon 16, 49 windows fail alone and 14 more fail with the incident pairs. At 17 the additional exclusions start at 93 and 597. At 25 the number of exclusions is 79. All are individually necessary and all remaining windows are attained simultaneously throughout the relevant ranges. Thus every window outside the exclusion set is mandatory at a maximum.
+
+\subsection*{Minimum cost on the remaining paths}
+A missing edge separates the variables of successive components. Within each component order all free bits by coordinate and then by row. Reduce the equations, carrying their constants, to distinct first positions. In decreasing order of first position, cancel repeated last positions using previously processed rows. This preserves first positions and terminates because each cancellation shortens the right end.
+
+Process the variables in order, recording the residual constants of rows that have started but not ended. Introduce new checks with their right sides. Each next bit $b$ updates the residuals and adds $b$ to the path cost. Reject a nonzero residual at a row's last position. On merging paths, keep the lower cost and add multiplicities for ties. Induction gives the minimum and its count, since feasible continuations depend only on the current residuals. This is a standard trellis calculation~\cite{trellis}. At most 18 simultaneously carried bits occur in the forward runs.
+
+A reverse-order implementation uses the column span to recover equations and checks costs independently. A third implementation enumerates feasible edits by pair and groups them by their incident equation values. At horizon 38 it visits 19,693,568 local assignments, without identifying equivalent columns. The bit and pair calculations agree on the global count and on all 80 component counts. The bit calculation caps counts at $2^{63}-1$ per state, adding two capped values in unsigned 64-bit arithmetic. Every terminal component count is strictly below the cap, so saturation cannot affect it. Component costs add and multiplicities multiply.
+
+\newpage
+\section{Why the entire optimum set stabilizes}
+Let $e_{16}$ select column 16. For each pair separately, choose a binary vector $u$ supported on the first 15 positions. Right-multiply both matrices by
+\[
+ S(u)=I+u e_{16}^{\mathsf T}.
+\]
+This adds the same selection of earlier columns to column 16 in both matrices. Because $e_{16}^{\mathsf T}u=0$, the action is its own inverse. It fixes the first $2^{15}$ indices and bijects every leading index space with itself. Thus the pair's entire point multiset is preserved at every dyadic prefix. On shorter aligned blocks the selected index bit is constant and the output undergoes a fixed digital shift. Common invertible right actions are standard rank invariances~\cite{hofer}.
+
+\subsection*{Necessity at an optimum}
+For each pair the constraints of Section 4 are homogeneous in its 30 free bits, since the original pair passes. The space of common-mask edits has dimension 15 by invertibility of the first generator's leading block. At horizon 38, the measured equation ranks are 15 for all pairs except pair one, where the rank is seven. Hence the feasible space equals the common-mask space for every pair other than the first.
+
+The first window imposes no equations at all. It is already full rank on the required stacks using only columns 1 through 15. Any change to pair one can therefore be removed without losing a window or violating a pair condition. Every minimum-cost solution leaves that pair unchanged. It follows that every optimizer through depth 38 preserves the original pair multisets indefinitely.
+
+The growth of the cost lower bound from 1,200 to 1,202 is localized. At horizon 37 pair 141 still has equation rank 14. The component on dimensions 281 through 284 has one minimum of weight six. At 38 the rank reaches 15 and that component has two minima of weight eight. All other components contribute 1,194 flips altogether.
+
+\subsection*{Conclusion of Theorem 1}
+Every longer-horizon feasible set is contained in the horizon-38 feasible set. Every horizon-38 optimizer remains feasible by the preceding argument and Lemma~\ref{reduction}. Thus both optimal objective values and the entire set attaining them agree at all larger horizons. This also proves equality with the optimum for exact multiset preservation. The finite computations in Section 4 give the remaining entries of the table.\hfill$\square$
+
+As a further cost check, the common-mask class has $2^{15}$ choices per pair. Each edge tests affine equations on the XOR of its two masks. Group preceding states by the left equation values and take the cheapest compatible predecessor or pay 10,381 for a failed edge. This penalty exceeds the total of 10,380 editable bits. The resulting minimum score is $79\cdot10{,}381+1{,}202=821{,}301$.
+
+\newpage
+\section{Two editable columns and a sharp prefix threshold}
+Require exact preservation of every aligned pair at every power-of-two prefix. At depth 16 alone, let $A,B$ and $A',B'$ be the original and modified leading pair matrices. Since $A$ is invertible the first output uniquely specifies the original index for each modified point. Equality of the joint multisets implies
+\[
+ U=A^{-1}A',\qquad B'=BU.
+\]
+Here $U$ is unit upper triangular and has identity columns wherever the original columns were held fixed. Therefore the admissible two-column actions have exactly the form
+\[
+ U=I+a e_{15}^{\mathsf T}+b e_{16}^{\mathsf T},
+ \qquad a\in\F^{14},\quad b\in\F^{15},
+\]
+where both vectors are padded with zeros. Conversely extending $U$ by the identity preserves all dyadic pair multisets. Later rows in the changed columns are fixed by triangularity. Both masks refer to the original columns, even if $b$ selects column 15.
+
+\subsection*{Relative actions on a path}
+For a window between blocks $i$ and $i+1$, right-multiply the entire stack by $U_i^{-1}$. Its ranks now depend only on
+\[
+ V_i=U_{i+1}U_i^{-1}.
+\]
+If $a_i$ are the absolute column-15 masks, the first relative mask is $t_i=a_i\xor a_{i+1}$. Once these are fixed, any feasible second relative masks lift simultaneously to absolute ones. Start at the first vertex and use $U_{i+1}=V_iU_i$. Matrix multiplication includes the cross term from column 15. This argument works on a rooted forest for any group of allowed right actions when edge scores are invariant under common right multiplication. On a cycle an extra product condition would be necessary.
+
+\subsection*{A certificate forcing 61 touched pairs}
+If both endpoints of an edge keep column 15 unchanged, only a common-mask column-16 change within each pair is possible. Each of the 79 excluded windows at horizon 25 is impossible that way. Among these, the file \texttt{matching.json} lists 61 edges with pairwise disjoint endpoint sets. Each forces at least one of its two pairs to change column 15. The witness \texttt{pairs-tight.json} changes that column on 61 pairs, meeting the bound. Direct row-rank tests pass on all $345\cdot455=156{,}975$ requested stacks.
+
+All first $2^{14}$ indices are unchanged. Preserving also the point of index $2^{14}$ would fix column 15 itself, since its input is precisely the selector of that column. This leaves only the one-column problem at depth 16. Even without pair conditions there are 49 impossible windows. This proves the longest-prefix assertion in ordinary binary order. It makes no assertion about Gray-code enumeration.
+
+\newpage
+\section{The cost of editing the earlier column}
+To determine which first relative masks are possible, fix an edge and use the relative representation of Section 6. For each weak composition of 12 compute all nonzero dependencies on the first 14 columns. For a dependency let $x$ be the XOR of the selected original rows and $y$ the corresponding XOR restricted to rows of the second pair. Bits are numbered here by one-based column. Write $y_{<j}$ for the first $j-1$ bits.
+
+For a proposed relative column-15 mask $t$, the dependency remains after including column 15 exactly when
+\[
+ x_{15}+\langle y_{<15},t\rangle=0.
+\]
+Each surviving dependency requires the relative column-16 mask $z$ to satisfy
+\[
+ \langle y_{<16},z\rangle=1+x_{16}.
+\]
+These tests are sufficient as well as necessary because any final relation must have been a relation on the first 14 columns. The calculation includes all nonzero combinations in a dependency space, even when that space has dimension two.
+
+Let $A_i$ be the set of first relative masks admitting at least one second mask. An implementation marks masks that activate any inconsistent combination of the second equations. An independent implementation instead enumerates all $345\cdot2^{14}=5{,}652{,}480$ relative first-mask cases and solves each activated system directly.
+
+\subsection*{A second dynamic program}
+For absolute first mask $s$ let $f_i(s)$ count the changed entries in column 15 of the two generators of pair $i$, and put $p(s)=[s\ne0]$. For either choice of local cost $c_i$, use
+\[
+ D_1(s)=c_1(s),\qquad
+ D_{i+1}(s)=c_{i+1}(s)+\min_{r:\,r\xor s\in A_i}D_i(r).
+\]
+All extensions permitted by this recurrence lift to actual matrices by Section 6. Induction therefore gives the optimum over all allowed two-column edits, with no restriction on the later column's cost.
+
+For $c_i=10{,}000p+f_i$ the minimum is $610{,}170$. The weight dominates the maximum $346\cdot28$ possible early flips. For $c_i=347f_i+p$ the minimum is $57{,}665=347\cdot166+63$. These prove the two lexicographic results. A final trellis pass with each chosen column 15 fixed produces the exhibited column-16 completions. This concludes Theorem~\ref{two}.\hfill$\square$
+
+\textbf{Limitations.} The two-column construction may alter other window depths and non-designated projections. A different objective such as total flips across the two columns, quality on all pairs, or an application-specific integration error requires a separate analysis.
+
+\newpage
+\section{Verification record}\label{repro}
+The source is the OneTwo repository~\cite{repo} at commit\\
+\texttt{163127a0c1731ffe2d43cd685067795c2689a308}.\\
+The two pinned files are \texttt{sampler/onetwo\_matrices.cpp} and\\
+\texttt{sampler/export\_matrices/data/onetwo\_init\_tab.dat}. Both SHA-256 digests are enforced. The initialization check regenerates all $692\cdot52=35{,}984$ packed direction words. The published 32-bit outputs alone do not supply the rows needed for the depth-38 cost argument.
+
+\paragraph{Executable evidence.}
+Run \texttt{python review.py} in \texttt{phase2} as described in the README. The independent checks use row and column elimination, pair enumeration, forward and reverse trellises, explicit contradictions and direct stack tests. Optimal edit sets count distinct changed entries of labeled matrices. There is no quotient by coordinate permutations or reindexing.
+
+\paragraph{Lean scope.}
+The supplied Lean 4.24 sources prove the reindexing identities, XOR obstruction rule, path lifting for single shears, a dynamic-program lower bound for every labeled walk, and the finite-to-infinite transfer given its premises. Kernel reduction checks 1,349 packed contradiction instances, including repeats across horizons. Separate compiler-assisted checks derive masks and rank predicates from the embedded generator prefix and initialization data, evaluate the common-action score, check the reduced pair cases, horizon-38 ranks and exclusions, and test the one- and two-column witnesses. These use \texttt{native\_decide} and trust the Lean compiler.
+
+The source transcriptions are checked externally. The polynomial reduction, the interpretation of executable rank and label algorithms, the unrestricted finite-horizon costs, the exact multiplicity and the two-column cost recurrence also rely on the written arguments or external computations. This is a computer-assisted proof with partial formalization. AI tools assisted the search, verification and writing. The paper makes no claim of priority or measured rendering improvement.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{one} N. Bonneel, D. Coeurjolly, J.-C. Iehl and V. Ostromoukhov. \href{https://doi.org/10.1145/3730821}{Sobol' sequences with guaranteed-quality 2D projections}. ACM TOG 44(4), 2025.
+\bibitem{rud} L. Rudolph. \href{https://doi.org/10.5281/zenodo.22760649}{A Lean-checked rank census for pair-aligned OneTwo Sobol' projections at $m=16$}. Zenodo, v2, 2026.
+\bibitem{ilp} L. Paulin et al. \href{https://arxiv.org/abs/2302.13943}{Generator matrices by solving integer linear programs}. arXiv:2302.13943, 2023.
+\bibitem{mat} L. Paulin et al. \href{https://doi.org/10.1145/3528223.3530063}{MatBuilder: Mastering sampling uniformity over projections}. ACM TOG 41(4), 2022.
+\bibitem{trellis} R. J. McEliece. \href{https://doi.org/10.1109/ISIT.1994.394677}{The Viterbi decoding complexity of linear block codes}. IEEE ISIT, 1994.
+\bibitem{hofer} R. Hofer and K. Suzuki. \href{https://www.sfb-qmc.jku.at/fileadmin/publications/04_HoferSuzuki_neu.pdf}{A complete classification of digital $(0,m,3)$-nets and digital $(0,2)$-sequences in base 2}. Uniform Distribution Theory 14(1), 2019.
+\bibitem{repo} LIRIS Origami. \href{https://github.com/liris-origami/OneTwoSobolSequences/tree/163127a0c1731ffe2d43cd685067795c2689a308}{OneTwoSobolSequences}, code and direction-number tables.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -1,0 +1,4 @@
+'Depth.sourceIdentity' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Depth.residues' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Depth.newA' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Depth.newB' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
